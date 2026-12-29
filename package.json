@@ -1,0 +1,10 @@
+{
+  "name": "agy-hud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Custom Antigravity CLI statusline HUD matching local claude-hud configuration",
+  "scripts": {
+    "test": "node --test"
+  }
+}

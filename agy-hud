@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [[ -z "${COLUMNS:-}" ]]; then
+  cols="$(stty size </dev/tty 2>/dev/null | awk '{print $2}' || true)"
+  if [[ -n "${cols:-}" && "${cols}" -gt 4 ]]; then
+    export COLUMNS=$(( cols - 4 ))
+  fi
+fi
+
+NODE_BIN="${NODE_BIN:-$HOME/.local/node22/bin/node}"
+if [[ ! -x "$NODE_BIN" ]]; then
+  NODE_BIN="$(command -v node)"
+fi
+
+exec "$NODE_BIN" "$SCRIPT_DIR/agy-hud.mjs" "$@"
